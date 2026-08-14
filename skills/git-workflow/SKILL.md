@@ -7,6 +7,10 @@ description: Follow Git best practices including commit conventions, branching s
 
 Follow consistent Git practices for better collaboration and code history.
 
+## Ask before changing history (consent rule)
+
+**Never run `git commit`, `git push`, `git merge`, `git rebase`, or `git reset` without the user's explicit go-ahead.** Make file changes freely, but STOP at the commit boundary: show what changed and ask first. Only proceed when the user clearly says to (e.g. "commit this", "merge to X", "push"). Approval for one git action does not extend to the next. When unsure, leave the changes staged/unstaged and ask — it's their repo and their call when work becomes a commit.
+
 ## Commit Message Conventions
 
 ### Conventional Commits

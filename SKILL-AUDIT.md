@@ -41,6 +41,7 @@ This file classifies skills by scope and location.
 - `ux-product-design` ← affordances, mental models, design sprints, usability (Norman/Maeda/Shneiderman)
 - `validation-input-sanitization`
 - `vue-frontend-patterns`
+- `aumet-help-engineering` ← explain/aumet-help n-tier Fastify + Sequelize + Next.js (Postgres, SERIAL ids, paranoid deletes, email-first auth)
 
 ## claude/skills — Claude Code specific
 

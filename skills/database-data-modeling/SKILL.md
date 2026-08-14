@@ -465,9 +465,22 @@ User.init({
 });
 ```
 
+## Sequelize pitfalls
+
+These failed in real apps. Do not repeat them.
+
+- **Never edit a migration that already ran.** Add a new timestamped file with `up` and `down`.
+- **Clone column helpers.** Sequelize mutates attribute objects. `return { ...column }` every call, or the next table inherits `primaryKey` / `field`.
+- **Integer sequence PKs** (`autoIncrement`), not generated strings, unless the domain PK is a token hash.
+- **Timestamps belong in Postgres:** `created_at` / `updated_at` `NOT NULL DEFAULT CURRENT_TIMESTAMP`. Do not leave them ORM-only or omit them from some tables.
+- **Soft delete:** nullable `deleted_at`, `paranoid: true`, `destroy()` without `force: true`.
+- **Uniqueness + paranoid:** partial unique indexes `WHERE deleted_at IS NULL`. Table `UNIQUE` constraints block reuse after soft delete.
+- **Named keys on helper spreads.** `timestampFields(): { createdAt; updatedAt; deletedAt }` — not `Record<string, …>` — or `Model.init` fails typecheck.
+- **Do not introduce SQLite** (file DB, `sqlite3`, `DATABASE_PATH`) for an app that uses PostgreSQL.
+
 ## Best Practices
 
-1. **Use migrations** - Never modify schema directly
+1. **Use migrations** - Never modify schema directly. Never rewrite an applied migration.
 2. **Use transactions** - For multi-step operations
 3. **Index appropriately** - Balance read/write performance
 4. **Avoid N+1 queries** - Use eager loading
@@ -477,6 +490,7 @@ User.init({
 8. **Use connection pooling** - For production
 9. **Monitor query performance** - Use query logging in development
 10. **Backup regularly** - Protect your data
+11. **Soft-delete by default** on user-facing rows. Pair with live unique indexes.
 
 ## When Working with Databases
 

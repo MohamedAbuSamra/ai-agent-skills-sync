@@ -89,6 +89,26 @@ interface AdminUser extends User {
 }
 ```
 
+### Named keys when spreading helpers
+
+`Record<string, T>` erases keys. Spreading that object into `Model.init` (or any required-key literal) fails typecheck.
+
+```typescript
+// ❌ Keys become string; createdAt/updatedAt/deletedAt look missing
+function timestampFields(): Record<string, Column> {
+  return { createdAt: col(), updatedAt: col(), deletedAt: col() }
+}
+
+// ✅ Named keys survive the spread
+function timestampFields(): {
+  createdAt: Column
+  updatedAt: Column
+  deletedAt: Column
+} {
+  return { createdAt: col(), updatedAt: col(), deletedAt: col() }
+}
+```
+
 ### Use Types for Unions and Intersections
 
 ```typescript

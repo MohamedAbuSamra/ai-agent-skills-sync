@@ -387,18 +387,19 @@ app.post("/api/users", csrfProtection, createUser);
 
 ## Best Practices
 
-1. **Hash passwords** - Never store plain text passwords
+1. **Hash passwords** - Never store plain text passwords. Invite-first apps leave `password_hash` null until the user sets it.
 2. **Use HTTPS** - Encrypt data in transit
 3. **Validate all inputs** - Never trust client data
 4. **Sanitize outputs** - Prevent XSS attacks
 5. **Use parameterized queries** - Prevent SQL injection
-6. **Implement rate limiting** - Prevent abuse
+6. **Implement rate limiting** - Prevent abuse (especially login and challenge endpoints)
 7. **Set security headers** - Use Helmet.js
 8. **Rotate secrets** - Change keys regularly
 9. **Use least privilege** - Grant minimum necessary permissions
 10. **Log security events** - Monitor for suspicious activity
 11. **Keep dependencies updated** - Patch vulnerabilities
-12. **Use secure session management** - HttpOnly, Secure cookies
+12. **Use secure session management** - HttpOnly, Secure cookies. Store `sha256(token)` at rest; cookie holds the raw token.
+13. **Do not put the only admin password in env** (`ADMIN_EMAIL` / `ADMIN_PASSWORD`) when users are invited by email. Do not commit `.env` or database URLs.
 
 ## When Implementing Security
 
