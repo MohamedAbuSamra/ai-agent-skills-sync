@@ -45,10 +45,11 @@ generate_claude_md() {
 case "$MODE" in
   to-local)
     ensure_local_structure
-    rsync -a --delete "$SHARED_SKILLS_SRC" "$SHARED_SKILLS_DEST"
-    rsync -a --delete "$CURSOR_SKILLS_CURSOR_SRC" "$CURSOR_SKILLS_CURSOR_DEST"
+    rsync -a --delete --exclude '.DS_Store' --exclude '*.code-workspace' "$SHARED_SKILLS_SRC" "$SHARED_SKILLS_DEST"
+    # Cursor owns most of ~/.cursor/skills-cursor. Copy repo helpers in; never delete the rest.
+    rsync -a "$CURSOR_SKILLS_CURSOR_SRC" "$CURSOR_SKILLS_CURSOR_DEST"
     # Codex gets shared skills + any codex-specific skills
-    rsync -a "$SHARED_SKILLS_SRC" "$CODEX_SKILLS_DEST"
+    rsync -a --exclude '.DS_Store' --exclude '*.code-workspace' "$SHARED_SKILLS_SRC" "$CODEX_SKILLS_DEST"
     rsync -a "$CODEX_SKILLS_SRC" "$CODEX_SKILLS_DEST"
     rsync -a --delete "$CLAUDE_SKILLS_SRC" "$CLAUDE_SKILLS_DEST"
     generate_claude_md "$CLAUDE_CLAUDE_MD_DEST"
@@ -56,9 +57,9 @@ case "$MODE" in
     ;;
   to-repo)
     ensure_repo_structure
-    rsync -a --delete "$SHARED_SKILLS_DEST" "$SHARED_SKILLS_SRC"
-    rsync -a --delete "$CURSOR_SKILLS_CURSOR_DEST" "$CURSOR_SKILLS_CURSOR_SRC"
-    rsync -a --delete "$CODEX_SKILLS_DEST" "$CODEX_SKILLS_SRC"
+    rsync -a --delete --exclude '.DS_Store' --exclude '*.code-workspace' "$SHARED_SKILLS_DEST" "$SHARED_SKILLS_SRC"
+    # Do not pull Cursor-managed skills-cursor back into this repo.
+    rsync -a --delete --exclude '.DS_Store' --exclude '.system' "$CODEX_SKILLS_DEST" "$CODEX_SKILLS_SRC"
     rsync -a --delete "$CLAUDE_SKILLS_DEST" "$CLAUDE_SKILLS_SRC"
     echo "Synced local -> repo directories."
     ;;

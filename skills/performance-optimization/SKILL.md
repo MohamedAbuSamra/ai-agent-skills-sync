@@ -222,6 +222,15 @@ async function batchGetUsers(userIds: number[]) {
 // }
 ```
 
+### Hot list queries
+
+App-facing lists must finish inside the client's timeout. A mobile client may abort around 10 seconds.
+
+- Page on the server. Do not dump a large catalog and window it in the UI.
+- On a heavy join, page the ids first, then hydrate those rows.
+- Keep paged tab state separate from a parent reload, so a silent refresh does not wipe the open page.
+- UI-only `visibleCount` is not pagination.
+
 ### Pagination
 
 ```typescript

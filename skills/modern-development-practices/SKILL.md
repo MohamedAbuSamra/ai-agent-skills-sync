@@ -36,6 +36,8 @@ General engineering habits that complement language-specific skills. Prefer conc
 
 - Build accessibility in by default: semantic HTML, labels, focus order, and keyboard paths—not only visual polish.
 - Prefer composition (small components, hooks, composables) over large “god” modules that mix data, UI, and side effects.
+- After a user-visible web change, exercise the flow in the browser. Check the other pages that read the same state.
+- Never repeat secrets, tokens, or `.env` values from a local file in chat or docs.
 
 ## Data and migrations
 

@@ -53,6 +53,7 @@ When writing or modifying code, always:
 Apply these checks to all code:
 
 - [ ] Follows TypeScript strict mode best practices
+- [ ] Uses `T[]` not `Array<T>` (and other project ESLint rules so pre-commit with max-warnings 0 passes)
 - [ ] Uses consistent naming conventions (camelCase for variables/functions, PascalCase for types/components)
 - [ ] Includes proper error handling
 - [ ] Validates inputs where appropriate
@@ -74,6 +75,12 @@ This skill works alongside your other skills. When writing code:
 - **Security features** → Apply security best practices skill
 - **Performance issues** → Apply performance optimization skill
 - **Current engineering defaults** (AI-assisted workflow, observability, supply chain, API contracts) → Apply modern-development-practices skill
+- **UI, color, icons, or theme** → Apply ux-product-design. Feminine themes win for consumer and marketing UI. Analytics, ops, and admin consoles use white/black.
+- **Limits and soft validation** → Apply ux-product-design contextual feedback. Put the message on the control that was clicked.
+- **Arabic or English UI** → Apply rtl-bidirectional-ui
+- **Multi-locale Vue UI** → Apply vue-locale-frontend
+- **A family of personal apps** → Apply product-family-naming and layered-app-architecture
+- **Web UI change** → Verify the changed flow in the browser before calling it done
 
 ## Project-Specific Considerations
 

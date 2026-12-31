@@ -11,6 +11,8 @@ Follow consistent Git practices for better collaboration and code history.
 
 **Never run `git commit`, `git push`, `git merge`, `git rebase`, or `git reset` without the user's explicit go-ahead.** Make file changes freely, but STOP at the commit boundary: show what changed and ask first. Only proceed when the user clearly says to (e.g. "commit this", "merge to X", "push"). Approval for one git action does not extend to the next. When unsure, leave the changes staged/unstaged and ask — it's their repo and their call when work becomes a commit.
 
+A push to a staging branch is not production. Say which environment is live, and merge to the production branch only when asked.
+
 ## Commit Message Conventions
 
 ### Conventional Commits

@@ -37,27 +37,32 @@ secure defaults, validate inputs at system boundaries.
 - `javascript-patterns`            → closures, modules, functional JS, immutability
 - `security-best-practices`        → auth, input, RBAC, secrets
 - `testing-patterns`               → unit/integration, F.I.R.S.T., AAA
-- `typescript-best-practices`      → strict mode, no any, generics
-- `ux-product-design`              → affordances, usability, design sprints
+- `typescript-best-practices`      → strict mode, no any, generics, `T[]` not `Array<T>`
+- `ux-product-design`              → affordances, usability, theme, contextual feedback
+- `rtl-bidirectional-ui`           → Arabic and English UI, logical start/end
+- `vue-locale-frontend`            → every locale, one currency barrel
+- `n-tier-app-engineering`         → Fastify + Sequelize + Next.js n-tier apps
+- `layered-app-architecture`       → personal apps: types, lib, application, thin shell
+- `product-family-naming`          → one house name, short product names
 
 ## Reusable lessons
 
 When a lesson is reusable across tasks or repos, record it in:
 
-- /Users/samra/ai-agent-skills-sync
+- ~/ai-agent-skills-sync
 
 Prefer promoting it into an existing skill, especially:
 
-- /Users/samra/ai-agent-skills-sync/skills/master-engineering-standards/SKILL.md
+- ~/ai-agent-skills-sync/skills/master-engineering-standards/SKILL.md
 
 ## Bootstrap reference
 
 Inspect this first when you need the short baseline:
 
-- /Users/samra/ai-agent-skills-sync/PROJECT-BOOTSTRAP.md
+- ~/ai-agent-skills-sync/PROJECT-BOOTSTRAP.md
 
 Then escalate to:
 
-1. /Users/samra/ai-agent-skills-sync/SKILL-AUDIT.md
-2. /Users/samra/ai-agent-skills-sync/skills/master-engineering-standards/SKILL.md
-3. The most relevant domain skill under /Users/samra/ai-agent-skills-sync/skills/
+1. ~/ai-agent-skills-sync/SKILL-AUDIT.md
+2. ~/ai-agent-skills-sync/skills/master-engineering-standards/SKILL.md
+3. The most relevant domain skill under ~/ai-agent-skills-sync/skills/

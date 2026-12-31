@@ -30,7 +30,7 @@ This file classifies skills by scope and location.
 - `algorithms-data-structures` ← complexity, sorting, graphs, DP, binary search (CLRS/Goodrich)
 - `async-concurrency`
 - `database-data-modeling`
-- `documentation-best-practices`
+- `documentation-best-practices` ← READMEs from the real repo; GitHub user and org profile READMEs
 - `domain-driven-design` ← bounded contexts, aggregates, value objects, domain events
 - `dry-solid-principles`
 - `error-handling-logging`
@@ -38,10 +38,15 @@ This file classifies skills by scope and location.
 - `javascript-patterns` ← Good Parts, closures, modules, functional JS (Crockford/Zakas/Elliott)
 - `performance-optimization`
 - `software-patterns-architecture`
-- `ux-product-design` ← affordances, mental models, design sprints, usability (Norman/Maeda/Shneiderman)
+- `ux-product-design` ← affordances, mental models, design sprints, usability; feminine consumer UI; white/black analytics; contextual limit feedback
 - `validation-input-sanitization`
 - `vue-frontend-patterns`
-- `aumet-help-engineering` ← explain/aumet-help n-tier Fastify + Sequelize + Next.js (Postgres, SERIAL ids, paranoid deletes, email-first auth)
+- `n-tier-app-engineering` ← Fastify + Sequelize + Next.js n-tier apps (Postgres, SERIAL ids, paranoid deletes, email-first auth, feature folders)
+- `vue-locale-frontend` ← Vue UI: every locale, one currency barrel, truncated point-of-sale money, no new `any`
+- `rtl-bidirectional-ui` ← Arabic and English UI on mobile and web; one RTL pattern; logical start/end
+- `layered-app-architecture` ← personal apps: types, lib, application, thin shell; client barrel stays free of Node
+- `product-family-naming` ← one house name, short product names, one mark, a feminine theme per app
+- `workctl` ← Work Agent CLI; discover commands with `workctl schema` before calling them
 
 ## claude/skills — Claude Code specific
 

@@ -71,6 +71,25 @@ function parseJSON<T>(json: string): T | null {
 
 ## Type Definitions
 
+### Prefer `T[]` over `Array<T>`
+
+Projects that enable `@typescript-eslint/array-type` (and treat warnings as errors) reject `Array<T>`. Use the simple form; name an alias when the element type is long.
+
+```typescript
+// ❌ Bad — fails lint / pre-commit when max-warnings is 0
+const ids: Array<number> = [];
+function lines(): Array<{ id: number; count: number }> {
+  return [];
+}
+
+// ✅ Good
+const ids: number[] = [];
+type Line = { id: number; count: number };
+function lines(): Line[] {
+  return [];
+}
+```
+
 ### Use Interfaces for Objects
 
 ```typescript

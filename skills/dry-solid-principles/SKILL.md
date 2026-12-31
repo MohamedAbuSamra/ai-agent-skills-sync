@@ -94,6 +94,30 @@ async function getOrder(id) {
 // Error handled by middleware
 ```
 
+**Repeated JSX / markup:**
+```tsx
+// ❌ Bad - copied field wrappers
+<div className="space-y-2">
+  <Label htmlFor="name">Name</Label>
+  <Input id="name" name="name" />
+</div>
+<div className="space-y-2">
+  <Label htmlFor="slug">Slug</Label>
+  <Input id="slug" name="slug" />
+</div>
+
+// ✅ Good - typed array + map
+const fields = [
+  { id: 'name', name: 'name', label: 'Name' },
+  { id: 'slug', name: 'slug', label: 'Slug' },
+] as const
+{fields.map((field) => (
+  <Field key={field.id} {...field} />
+))}
+```
+
+Do the same for repeated cards, nav items, and locale options. One shared field wrapper; data in TypeScript.
+
 ### SOLID Violations
 
 **Single Responsibility violations:**

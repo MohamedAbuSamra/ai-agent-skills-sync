@@ -356,6 +356,12 @@ app.use((req, res, next) => {
 - Use 204 for successful deletions
 - Use 422 for validation errors
 
+### Hot list endpoints
+
+- Return a page, not the full catalog.
+- Keep the query inside the client's timeout. Page ids first when joins are expensive.
+- Search belongs in SQL, not in a load-everything-then-filter handler.
+
 ### 7. Support Content Negotiation
 
 ```typescript

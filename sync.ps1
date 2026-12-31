@@ -55,7 +55,12 @@ function Generate-ClaudeMd([string]$Dest) {
 switch ($Mode) {
   "to-local" {
     Sync-Dir $SharedSkillsRepo $SharedSkillsLocal
-    Sync-Dir $CursorSkillsCursorRepo $CursorSkillsCursorLocal
+    # Cursor owns most of ~/.cursor/skills-cursor. Copy repo helpers in; never mirror-delete the rest.
+    Ensure-Dir $CursorSkillsCursorLocal
+    robocopy $CursorSkillsCursorRepo $CursorSkillsCursorLocal /E /NFL /NDL /NJH /NJS /NC /NS | Out-Null
+    if ($LASTEXITCODE -gt 7) {
+      throw "robocopy failed with exit code $LASTEXITCODE while syncing skills-cursor."
+    }
     Sync-Dir $CodexSkillsRepo $CodexSkillsLocal
     Sync-Dir $ClaudeSkillsRepo $ClaudeSkillsLocal
     Generate-ClaudeMd $ClaudeClaudeMdLocal
@@ -63,7 +68,7 @@ switch ($Mode) {
   }
   "to-repo" {
     Sync-Dir $SharedSkillsLocal $SharedSkillsRepo
-    Sync-Dir $CursorSkillsCursorLocal $CursorSkillsCursorRepo
+    # Do not pull Cursor-managed skills-cursor back into this repo.
     Sync-Dir $CodexSkillsLocal $CodexSkillsRepo
     Sync-Dir $ClaudeSkillsLocal $ClaudeSkillsRepo
     Write-Host "Synced local -> repo directories."

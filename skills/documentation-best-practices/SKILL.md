@@ -200,6 +200,12 @@ router.post("/users", createUser);
 
 ## README Files
 
+Write the README from the code that is actually in the repo. Do not describe commands or folders the tree does not have.
+
+A GitHub user profile README lives in the repo named after the username. An organization profile README lives in a public `.github` repo at `profile/README.md`.
+
+`raw.githubusercontent.com` caches images and ignores query strings. When a generated image changes, publish a new filename.
+
 ### Project README Structure
 
 ```markdown

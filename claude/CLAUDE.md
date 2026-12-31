@@ -61,7 +61,12 @@ Key references (in order):
 | `javascript-patterns` | JavaScript files — closures, modules, functional patterns |
 | `performance-optimization` | Caching, lazy loading, query performance |
 | `software-patterns-architecture` | Architecture decisions, design patterns |
-| `ux-product-design` | UI/UX decisions, usability, design sprints |
+| `ux-product-design` | UI/UX decisions, usability, theme, contextual feedback |
+| `rtl-bidirectional-ui` | Arabic and English UI |
+| `vue-locale-frontend` | Multi-locale Vue UI and money |
+| `n-tier-app-engineering` | Fastify + Sequelize + Next.js n-tier apps |
+| `layered-app-architecture` | Personal Electron or Next apps |
+| `product-family-naming` | Naming a family of personal apps |
 
 Full shared skill list: `~/ai-agent-skills-sync/skills/`
 Claude-specific skills: `~/ai-agent-skills-sync/claude/skills/`

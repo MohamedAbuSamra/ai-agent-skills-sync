@@ -37,7 +37,9 @@ This is the default reusable baseline for work across repositories. Apply it unl
 
 - Add or update tests when behavior changes or regressions are plausible.
 - Use types, tests, and linting as executable checks.
+- Treat ESLint warnings as failures when the repo uses `max-warnings: 0`.
 - Verify the changed path, not only the happy path.
+- When a web UI change is user-visible, verify the affected flow in the browser.
 - If you cannot run validation, say so clearly.
 
 ## Delivery habits

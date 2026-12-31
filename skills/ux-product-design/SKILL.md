@@ -160,6 +160,36 @@ When designing a feature or screen:
 - [ ] Have we reduced everything non-essential?
 - [ ] Does this work on mobile and with keyboard-only navigation?
 
+## Feminine themes
+
+Feminine themes win more than other themes on consumer, marketing, and product UI. Use one whenever that work touches UI, color, icons, or visual style.
+
+- The theme is the decision. Hue can change from app to app. A fixed swatch list is not required.
+- The result should still read as feminine. A corporate or muted theme is a different choice.
+- Utility UI stays almost wordless. Show the object and the action. Details appear only when a row is selected. When there is too much text, remove copy before rearranging layout.
+
+## Analytics and ops themes
+
+Internal analytics, growth, Metabase, PostHog, ops, admin, and BI consoles use a white / black theme.
+
+- Light: white backgrounds, black text and primary
+- Dark: black backgrounds, white text and primary
+- Gray only for borders and muted text
+- Semantic green, amber, and red only for success, warning, and danger
+- Professional sans, for example IBM Plex Sans
+- Skip rose, blush, coral, and other consumer brand accents on those surfaces
+
+## Contextual feedback
+
+When a click hits a limit or a soft validation, put the message on the control that was clicked.
+
+- Prefer a tooltip, popover, or short inline tip on that control, about two seconds
+- Keep ongoing state nearby, such as `3 of 6 selected`
+- One primary action. Cancel or leave stays a compact inline control
+- Use a page banner for a real API or system failure, or a blocking error that needs retry
+
+Do not use a full-width red banner for a limit the user hits often, and do not repeat the same status and the same leave action in two panels.
+
 ## Anti-Patterns
 
 - Hiding important actions behind unlabeled icons

@@ -41,12 +41,16 @@ Common existing targets:
 - `skills/error-handling-logging/`
 - `skills/validation-input-sanitization/`
 - `skills/api-design-restful/`
+- `skills/ux-product-design/`
+- `skills/n-tier-app-engineering/`
+- `skills/vue-locale-frontend/`
+- `skills/rtl-bidirectional-ui/`
 
 ## Source of truth
 
 For reusable guidance and promoted lessons, use this repo as the source of truth:
 
-- `/Users/samra/ai-agent-skills-sync`
+- `~/ai-agent-skills-sync`
 
 ## Escalation path
 

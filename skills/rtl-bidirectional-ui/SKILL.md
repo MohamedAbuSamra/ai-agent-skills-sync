@@ -1,6 +1,6 @@
 ---
 name: rtl-bidirectional-ui
-description: Build UX-correct bidirectional (LTR/RTL) interfaces in React Native — Arabic-first apps, mirrored layouts, horizontal carousels, directional icons, and text alignment.
+description: Build bidirectional LTR/RTL interfaces. Use for Arabic and English UI in React Native or on the web — logical start/end, one mobile RTL pattern, mirrored carousels, and directional icons.
 ---
 
 <!-- Reference: React Native docs, Arabic UX conventions, production app patterns -->
@@ -213,6 +213,18 @@ const renderItem = ({ item }) => <StoreCard item={item} />;
 - [ ] Tested visually in both RTL and LTR modes
 
 ---
+
+## Web CSS
+
+Layout uses logical directions. `start` and `end` replace physical left and right: `ps`/`pe`, `ms`/`me`, `text-start`, `border-s`/`border-e`.
+
+True centering may use `left-1/2 -translate-x-1/2`. Drawers may use an explicit `rtl:` or `ltr:` transform flip. Everything else stays logical, including checkmarks and dialog close buttons, or Arabic layout breaks.
+
+## One mobile pattern
+
+Import RTL primitives from the shared package. Do not invent a second helper in the app.
+
+Do not blend these older approaches: a per-screen `rowDir`/`align` pair, a copied RTL helper inside one app, or `I18nManager.forceRTL(true)` on sheet chrome. A row that sets `flexDirection: "row-reverse"` also sets `direction: "ltr"` so a parent `direction: "rtl"` cannot double-reverse it. Sheet body copy uses the shared sheet text component, not a generic RTL text component.
 
 ## Anti-Patterns
 

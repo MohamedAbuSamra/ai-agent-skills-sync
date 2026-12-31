@@ -52,13 +52,13 @@ secure defaults, validate inputs at system boundaries.
 
 Reusable guidance is maintained in:
 
-- /Users/samra/ai-agent-skills-sync
+- ~/ai-agent-skills-sync
 
 Inspect these when needed:
 
-1. /Users/samra/ai-agent-skills-sync/PROJECT-BOOTSTRAP.md
-2. /Users/samra/ai-agent-skills-sync/skills/master-engineering-standards/SKILL.md
-3. /Users/samra/ai-agent-skills-sync/README.md
+1. ~/ai-agent-skills-sync/PROJECT-BOOTSTRAP.md
+2. ~/ai-agent-skills-sync/skills/master-engineering-standards/SKILL.md
+3. ~/ai-agent-skills-sync/README.md
 
 ## Repo override
 

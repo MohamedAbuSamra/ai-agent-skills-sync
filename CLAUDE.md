@@ -39,6 +39,12 @@ At the end of any substantial session in this or any other repo, note patterns w
 | `async-concurrency` | async/await, promises, queues, background jobs |
 | `error-handling-logging` | Error paths, structured logging |
 | `validation-input-sanitization` | User input, API boundaries |
+| `ux-product-design` | UI, theme, limits, and feedback |
+| `rtl-bidirectional-ui` | Arabic and English UI |
+| `vue-locale-frontend` | Multi-locale Vue UI and money |
+| `n-tier-app-engineering` | Fastify + Sequelize + Next.js n-tier apps |
+| `layered-app-architecture` | Personal Electron or Next apps |
+| `product-family-naming` | Naming a family of personal apps |
 
 Full skill list: `skills/` (all agents), `cursor/skills-cursor/` (Cursor), `claude/skills/` (Claude Code)
 
